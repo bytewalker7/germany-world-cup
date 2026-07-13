@@ -1,50 +1,133 @@
-# Germany at the World Cup
+# 德国世界杯历史
 
-An interactive, responsive history of Germany's men's FIFA World Cup campaigns
-from 1934 to 2026. The site includes a ranking timeline, tournament filters,
-campaign summaries, and source links.
+一个**交互式、响应式**的网站，用于展示德国男子足球国家队从 **1934 年到 2026 年 FIFA 世界杯** 的参赛历史。
 
-## Local development
+网站包含：
 
-Requirements: Node.js 22 or later.
+- **排名时间线（Ranking Timeline）**  
+  展示德国队每届世界杯最终排名的变化。
+
+- **赛事筛选功能（Tournament Filters）**  
+  可以按照不同世界杯年份进行筛选查看。
+
+- **参赛历程总结（Campaign Summaries）**  
+  提供每届世界杯德国队表现的简介。
+
+- **数据来源链接（Source Links）**  
+  提供相关数据和参考资料来源。
+
+---
+
+## 本地开发（Local Development）
+
+### 环境要求
+
+需要安装：
+
+- Node.js 22 或更高版本
+
+---
+
+### 安装依赖
+
+在项目目录运行：
 
 ```bash
 npm ci
+```
+
+该命令会根据 `package-lock.json` 安装项目所需的全部依赖，并确保开发环境一致。
+
+---
+
+### 启动开发服务器
+
+运行：
+
+```bash
 npm run dev
 ```
 
-## Static preview
+启动后，在浏览器中打开开发服务器地址：
 
-Generate the static site:
+```
+http://localhost:5173
+```
+
+开发模式支持实时更新，修改代码后页面会自动刷新。
+
+---
+
+# 静态网站预览（Static Preview）
+
+## 生成静态网站
+
+运行：
 
 ```bash
 npm run build:static
 ```
 
-The output is written to `out/`. Preview it locally with:
+生成的静态文件会输出到：
+
+```
+out/
+```
+
+目录结构示例：
+
+```
+out/
+├── index.html
+├── assets/
+└── ...
+```
+
+---
+
+## 本地查看静态版本
+
+运行：
 
 ```bash
 python -m http.server 4173 --directory out
 ```
 
-Then open <http://localhost:4173>. Press `Ctrl+C` in the terminal to stop the
-preview server.
+然后打开：
 
-## GitHub Pages
+```
+http://localhost:4173
+```
 
-The workflow in `.github/workflows/deploy-pages.yml` builds and publishes the
-site whenever a commit is pushed to `main`.
+停止服务器：
 
-In the GitHub repository, select **Settings → Pages → Build and deployment →
-Source → GitHub Actions**.
+```
+Ctrl + C
+```
 
-## Privacy and generated files
 
-Dependencies, local environment files, static build output, development caches,
-logs, and common private-key files are excluded through `.gitignore`. Never
-commit credentials or API keys to this repository.
 
-## Data sources
+# 数据来源（Data Sources）
 
-Tournament references are linked in the website footer and include FIFA and the
-German Football Association (DFB).
+网站底部提供数据来源链接。
+
+主要来源包括：
+
+- FIFA（国际足球联合会）
+- DFB（德国足球协会）
+
+这些来源用于验证世界杯比赛数据和历史记录。
+
+---
+
+# 项目简介
+
+这是一个基于 Web 技术开发的德国世界杯历史展示网站。
+
+主要功能：
+
+- 📊 德国世界杯排名时间线
+- 🏆 历届世界杯战绩展示
+- 🔍 年份筛选查询
+- 📱 响应式网页设计
+- 🌐 支持 GitHub Pages 静态部署
